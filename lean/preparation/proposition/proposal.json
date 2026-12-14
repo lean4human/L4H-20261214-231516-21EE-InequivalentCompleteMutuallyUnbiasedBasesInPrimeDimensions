@@ -1,0 +1,142 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a prime $p$ for which $\\mathbb{C}^{p}$",
+      "id": "prime-dimension",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $B=(B_{b,i})$ and $C=(C_{b,i})$ for the two indexed families.",
+      "id": "two-complete-families",
+      "lean_fragment": "∃ B C : Fin (p + 1) → Fin p → Fin p → ℂ,\n      mcnultyWeigertCompleteMub B ∧ mcnultyWeigertCompleteMub C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the basis label $b$ runs from $0$ to $p$, and the vector label $i$ runs from $0$ to $p-1$",
+      "id": "index-ranges",
+      "lean_fragment": "(bases : Fin (d + 1) → Fin d → Fin d → ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the standard Hermitian inner product",
+      "id": "hermitian-inner-product",
+      "lean_fragment": "Finset.univ.sum (fun r : Fin d => star (u r) * v r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each of its $p+1$ bases is an orthonormal basis of $\\mathbb{C}^{p}$",
+      "id": "orthonormal-bases",
+      "lean_fragment": "(∀ (b : Fin (d + 1)) (i j : Fin d),\n    mcnultyWeigertMubInnerProduct (bases b i) (bases b j) =\n      (if i = j then (1 : ℂ) else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any distinct bases in the same family and every pair of vectors $u,v$ drawn from those bases, require $|\\langle u,v\\rangle|^{2}=1/p$.",
+      "id": "mutual-unbiasedness",
+      "lean_fragment": "(∀ (b c : Fin (d + 1)), b ≠ c → ∀ i j : Fin d,\n    Complex.normSq (mcnultyWeigertMubInnerProduct (bases b i) (bases c j)) =\n      (1 : ℝ) / (d : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one unitary or antiunitary map $T$ on $\\mathbb{C}^{p}$",
+      "id": "common-unitary-or-antiunitary",
+      "lean_fragment": "∃ (U : Fin d → Fin d → ℂ) (conjugate : Bool)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a permutation $\\pi$ of the basis labels",
+      "id": "basis-permutation",
+      "lean_fragment": "(relabelBases : Equiv.Perm (Fin (d + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a permutation $\\sigma_b$ of the vector labels for each basis $b$",
+      "id": "vector-permutations",
+      "lean_fragment": "(relabelVectors : Fin (d + 1) → Equiv.Perm (Fin d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "phases $\\lambda_{b,i}\\in\\mathbb{C}$ with $|\\lambda_{b,i}|=1$",
+      "id": "individual-unit-phases",
+      "lean_fragment": "(∀ (b : Fin (d + 1)) (i : Fin d), Complex.normSq (phase b i) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_{\\pi(b),\\,\\sigma_b(i)}=\\lambda_{b,i}\\,T(B_{b,i})\n\\qquad\\text{for every } b,i.",
+      "id": "transformation-equation",
+      "lean_fragment": "(∀ (b : Fin (d + 1)) (i r : Fin d),\n      C (relabelBases b) (relabelVectors b i) r =\n        phase b i * Finset.univ.sum (fun s : Fin d =>\n          U r s * (if conjugate = true then star (B b i s) else B b i s)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive answer supplies such a prime and two complete families for which no such transformation exists.",
+      "id": "inequivalence",
+      "lean_fragment": "¬ mcnultyWeigertMubEquivalent B C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition gives a coordinate formulation of the question. A positive answer supplies one prime and two complete families that cannot be related by a shared unitary or antiunitary map, permutations of bases, permutations within bases, and individual phases. A negative answer establishes uniqueness up to these operations in every prime dimension.",
+      "credit": "Daniel McNulty and Stefan Weigert state Problem 10.13 in their review. They credit Ivanović for prime-dimensional constructions, cite Brierley, Weigert, Bengtsson and Haagerup for low-dimensional uniqueness, and discuss Kantor’s inequivalent examples in nonprime prime-power dimensions.",
+      "motivation": "Complete sets of mutually unbiased bases exist in every prime dimension. Distinct equivalence classes are known in some nonprime prime-power dimensions. The question is whether a single prime dimension can also support two inequivalent complete sets.",
+      "statement": "Does there exist a prime $p$ for which $\\mathbb{C}^{p}$ has two inequivalent complete sets of mutually unbiased bases?\n\nWrite $B=(B_{b,i})$ and $C=(C_{b,i})$ for the two indexed families. They are equivalent when there exist one unitary or antiunitary map $T$ on $\\mathbb{C}^{p}$, a permutation $\\pi$ of the basis labels, a permutation $\\sigma_b$ of the vector labels for each basis $b$, and phases $\\lambda_{b,i}\\in\\mathbb{C}$ with $|\\lambda_{b,i}|=1$, such that\n$$\nC_{\\pi(b),\\,\\sigma_b(i)}=\\lambda_{b,i}\\,T(B_{b,i})\n\\qquad\\text{for every } b,i.\n$$\nA positive answer supplies such a prime and two complete families for which no such transformation exists. A negative answer establishes equivalence for every pair of complete families in each prime dimension.",
+      "title": "Inequivalent complete sets of mutually unbiased bases in prime dimensions"
+    },
+    "zh": {
+      "contribution": "Lean 命题以坐标表达原问题。肯定解需给出一个素数和两套完备基族，排除通过同一个酉或反酉变换、基的置换、各基内的向量置换及独立相位使两族相同的可能。否定解将确立每个素数维度在这些操作下的唯一性。",
+      "credit": "Daniel McNulty 和 Stefan Weigert 在综述中列出问题 10.13。他们将素数维构造归功于 Ivanović，引用 Brierley、Weigert、Bengtsson 和 Haagerup 的工作说明低维唯一性，并讨论 Kantor 在非素数的素数幂维度中的不等价例子。",
+      "motivation": "每个素数维度中都存在完备互无偏基族。某些非素数的素数幂维度中已知存在多个等价类。问题是同一个素数维度中能否也有两套不等价的完备基族。",
+      "statement": "是否存在一个素数 $p$，使 $\\mathbb{C}^{p}$ 中有两套不等价的完备互无偏基族？\n\n将这两套带指标的基族记为 $B=(B_{b,i})$ 与 $C=(C_{b,i})$。若存在一个作用于 $\\mathbb{C}^{p}$ 的共同酉或反酉映射 $T$、一个基底指标的置换 $\\pi$、每个基底 $b$ 的向量指标置换 $\\sigma_b$，以及相位 $\\lambda_{b,i}\\in\\mathbb{C}$ 满足 $|\\lambda_{b,i}|=1$，使得\n$$\nC_{\\pi(b),\\,\\sigma_b(i)}=\\lambda_{b,i}\\,T(B_{b,i})\n\\qquad\\text{对所有 } b,i\\text{ 成立},\n$$\n就称这两套基族等价。肯定解答给出一个素数及两套无法如此变换的完备基族。否定解答须证明每个素数维度中任意两套完备基族都等价。",
+      "title": "素数维中是否存在不等价的完备互无偏基族"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-231516-21EE-InequivalentCompleteMutuallyUnbiasedBasesInPrimeDimensions",
+  "review_scope": {
+    "boundary_cases": "p = 2 是最小素数，有三组基且每组两个向量。综述记录的低维唯一性排除 p = 2、3、5。Kantor 的 d = 27 是非素数的素数幂，处于本题维数域之外。",
+    "correspondence": {
+      "conclusion": "存在这样一个 p 及一对完备基族，且两族在原文规定的等价关系下分属不同等价类。否定方向对每个素数维和任意两个完备基族给出等价。结合已知完备构造，每个素数维恰有一个等价类正是其经典否定的含义。",
+      "correspondence": "冻结 README 第 5、7 至 12、20 行依次展开原问、等价和定义。Target 第 3 至 13 行以坐标内积定义完备，第 15 至 28 行量化所有允许的共同变换与重标记，第 30 至 34 行绑定同一个素数 p 并否定整个等价谓词。 https://github.com/lean4human/L4H-20261214-231516-21EE-InequivalentCompleteMutuallyUnbiasedBasesInPrimeDimensions/blob/c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed/README.md#L3-L20 https://github.com/lean4human/L4H-20261214-231516-21EE-InequivalentCompleteMutuallyUnbiasedBasesInPrimeDimensions/blob/c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed/lean/targets/proposition/Target.lean#L3-L34",
+      "definitions": "第 3 页定义 1.1、1.3 及式 (1.2)、(1.3) 规定复 Hilbert 空间中的正交归一基、平方重叠和 d+1 的完备基数。第 22 页第 3.13 节式 (3.16) 后列出共同酉或反酉、基内重排、逐向量相位和基的重排。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=22",
+      "hypotheses": "外层存在量化自然数中的素数 p。B 与 C 共用维数 p，各自含 p+1 个基。每个基含 p 个正交归一向量，两族分别满足各自的所有跨基平方重叠条件。",
+      "reviewer": "site-review-_UMbr3ZdQR11uqXtR2hOs04ZTezFVzFtNGulYaDL05I",
+      "scope": "审查固定在题目修订 1。第 10 页的素数幂唯一性问题提供背景，第 79 页的 10.12 另问物理后果，10.13 专问素数维中是否存在不等价完备族。来源开放状态以 2026 年 3 月 26 日的 arXiv 第二版为据。 https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=10 https://arxiv.org/pdf/2410.23997v2#page=79",
+      "source_statement": "Daniel McNulty 与 Stefan Weigert 在《Mutually Unbiased Bases in Composite Dimensions – A Review》arXiv:2410.23997v2 第 10.3 节列出 Problem 10.13。印刷页和 PDF 页均为 79，原句为 “Do inequivalent complete sets of MU bases exist in prime dimensions?”。 https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=79"
+    },
+    "dependencies": "Target 导入 Mathlib，借助 Nat.Prime、Fin、有限求和、复共轭、Complex.normSq 和 Equiv.Perm 表达闭命题。数学对应依赖有限维复空间中正交归一向量组的线性无关性、方阵的酉性准则以及反酉与坐标共轭的分解。",
+    "domains": "p 属于所有素数。基标签为 Fin (p + 1)，基内的向量标签和复坐标各为 Fin p。等价允许任意 p 阶复酉矩阵、一个全局共轭选择、标签上的双射和复单位圆上的相位。",
+    "nonvacuity": "p = 2 时，取标准基及向量 (1, ±1)/√2、(1, ±i)/√2 各组成的一基。每组正交归一，组间每对向量的平方重叠为 1/2。取 B = C 检验等价谓词为真。对于任意奇素数 p，附录 A 的式 (A.1) 给出 p 个基，与标准基合成一套完备族。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=97",
+    "preparer": "site-publication-c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed",
+    "reviewer": "site-review-_UMbr3ZdQR11uqXtR2hOs04ZTezFVzFtNGulYaDL05I",
+    "source_sha256": "36ddd732323bfb7b2e4f70f7c14dce090af7bcd26275b37d1289e0b8b366b608",
+    "target_digest": "497f2f34c4fff375c83dd917487e7c96ef266c26245abc1ef8dd30c46abef649"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Problem Ten dot Thirteen in subsection Ten dot Three, page seventy-nine. Read with the definitions on page three and the equivalence operations on page twenty-two.",
+    "path": "README.md",
+    "prior_credit": "The cited review records the question under McNulty and Weigert. It credits Ivanović with prime-dimensional constructions, cites Brierley, Weigert, Bengtsson and Haagerup for small-dimensional uniqueness, and discusses Kantor’s examples in composite prime-power dimensions.",
+    "revision": "c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed",
+    "sha256": "36ddd732323bfb7b2e4f70f7c14dce090af7bcd26275b37d1289e0b8b366b608"
+  },
+  "source_digest": "36ddd732323bfb7b2e4f70f7c14dce090af7bcd26275b37d1289e0b8b366b608",
+  "sources": {
+    "README.md": {
+      "sha256": "36ddd732323bfb7b2e4f70f7c14dce090af7bcd26275b37d1289e0b8b366b608"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef mcnultyWeigertMubInnerProduct {d : ℕ} (u v : Fin d → ℂ) : ℂ :=\n  Finset.univ.sum (fun r : Fin d => star (u r) * v r)\n\ndef mcnultyWeigertCompleteMub {d : ℕ}\n    (bases : Fin (d + 1) → Fin d → Fin d → ℂ) : Prop :=\n  (∀ (b : Fin (d + 1)) (i j : Fin d),\n    mcnultyWeigertMubInnerProduct (bases b i) (bases b j) =\n      (if i = j then (1 : ℂ) else 0)) ∧\n  (∀ (b c : Fin (d + 1)), b ≠ c → ∀ i j : Fin d,\n    Complex.normSq (mcnultyWeigertMubInnerProduct (bases b i) (bases c j)) =\n      (1 : ℝ) / (d : ℝ))\n\ndef mcnultyWeigertMubEquivalent {d : ℕ}\n    (B C : Fin (d + 1) → Fin d → Fin d → ℂ) : Prop :=\n  ∃ (U : Fin d → Fin d → ℂ) (conjugate : Bool)\n    (relabelBases : Equiv.Perm (Fin (d + 1)))\n    (relabelVectors : Fin (d + 1) → Equiv.Perm (Fin d))\n    (phase : Fin (d + 1) → Fin d → ℂ),\n    (∀ i j : Fin d,\n      mcnultyWeigertMubInnerProduct (fun r => U r i) (fun r => U r j) =\n        (if i = j then (1 : ℂ) else 0)) ∧\n    (∀ (b : Fin (d + 1)) (i : Fin d), Complex.normSq (phase b i) = 1) ∧\n    (∀ (b : Fin (d + 1)) (i r : Fin d),\n      C (relabelBases b) (relabelVectors b i) r =\n        phase b i * Finset.univ.sum (fun s : Fin d =>\n          U r s * (if conjugate = true then star (B b i s) else B b i s)))\n\ndef wishpool_target_prop : Prop :=\n  ∃ p : ℕ, Nat.Prime p ∧\n    ∃ B C : Fin (p + 1) → Fin p → Fin p → ℂ,\n      mcnultyWeigertCompleteMub B ∧ mcnultyWeigertCompleteMub C ∧\n        ¬ mcnultyWeigertMubEquivalent B C\n",
+    "state": "preparing",
+    "target_digest": "497f2f34c4fff375c83dd917487e7c96ef266c26245abc1ef8dd30c46abef649"
+  },
+  "target_id": "proposition"
+}
