@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "497f2f34c4fff375c83dd917487e7c96ef266c26245abc1ef8dd30c46abef649",
-      "source": {
-        "revision": "c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed",
-        "path": "README.md",
-        "sha256": "36ddd732323bfb7b2e4f70f7c14dce090af7bcd26275b37d1289e0b8b366b608",
-        "authors": [
-          "Daniel McNulty",
-          "Stefan Weigert"
-        ],
-        "locator": "Problem Ten dot Thirteen in subsection Ten dot Three, page seventy-nine. Read with the definitions on page three and the equivalence operations on page twenty-two.",
-        "prior_credit": "The cited review records the question under McNulty and Weigert. It credits Ivanović with prime-dimensional constructions, cites Brierley, Weigert, Bengtsson and Haagerup for small-dimensional uniqueness, and discusses Kantor’s examples in composite prime-power dimensions."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a prime $p$ for which $\\mathbb{C}^{p}$ has two inequivalent complete sets of mutually unbiased bases?\n\nWrite $B=(B_{b,i})$ and $C=(C_{b,i})$ for the two indexed families. They are equivalent when there exist one unitary or antiunitary map $T$ on $\\mathbb{C}^{p}$, a permutation $\\pi$ of the basis labels, a permutation $\\sigma_b$ of the vector labels for each basis $b$, and phases $\\lambda_{b,i}\\in\\mathbb{C}$ with $|\\lambda_{b,i}|=1$, such that\n$$\nC_{\\pi(b),\\,\\sigma_b(i)}=\\lambda_{b,i}\\,T(B_{b,i})\n\\qquad\\text{for every } b,i.\n$$\nA positive answer supplies such a prime and two complete families for which no such transformation exists. A negative answer establishes equivalence for every pair of complete families in each prime dimension.",
@@ -36,7 +23,44 @@
           "title": "素数维中是否存在不等价的完备互无偏基族",
           "value": "解答将确定在每个素数维度中，完备互无偏基族在所列变换下是否唯一。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "p = 2 是最小素数，有三组基且每组两个向量。综述记录的低维唯一性排除 p = 2、3、5。Kantor 的 d = 27 是非素数的素数幂，处于本题维数域之外。",
+        "correspondence": {
+          "conclusion": "存在这样一个 p 及一对完备基族，且两族在原文规定的等价关系下分属不同等价类。否定方向对每个素数维和任意两个完备基族给出等价。结合已知完备构造，每个素数维恰有一个等价类正是其经典否定的含义。",
+          "correspondence": "冻结 README 第 5、7 至 12、20 行依次展开原问、等价和定义。Target 第 3 至 13 行以坐标内积定义完备，第 15 至 28 行量化所有允许的共同变换与重标记，第 30 至 34 行绑定同一个素数 p 并否定整个等价谓词。 https://github.com/lean4human/L4H-20261214-231516-21EE-InequivalentCompleteMutuallyUnbiasedBasesInPrimeDimensions/blob/c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed/README.md#L3-L20 https://github.com/lean4human/L4H-20261214-231516-21EE-InequivalentCompleteMutuallyUnbiasedBasesInPrimeDimensions/blob/c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed/lean/targets/proposition/Target.lean#L3-L34",
+          "definitions": "第 3 页定义 1.1、1.3 及式 (1.2)、(1.3) 规定复 Hilbert 空间中的正交归一基、平方重叠和 d+1 的完备基数。第 22 页第 3.13 节式 (3.16) 后列出共同酉或反酉、基内重排、逐向量相位和基的重排。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=22",
+          "hypotheses": "外层存在量化自然数中的素数 p。B 与 C 共用维数 p，各自含 p+1 个基。每个基含 p 个正交归一向量，两族分别满足各自的所有跨基平方重叠条件。",
+          "reviewer": "site-review-_UMbr3ZdQR11uqXtR2hOs04ZTezFVzFtNGulYaDL05I",
+          "scope": "审查固定在题目修订 1。第 10 页的素数幂唯一性问题提供背景，第 79 页的 10.12 另问物理后果，10.13 专问素数维中是否存在不等价完备族。来源开放状态以 2026 年 3 月 26 日的 arXiv 第二版为据。 https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=10 https://arxiv.org/pdf/2410.23997v2#page=79",
+          "source_statement": "Daniel McNulty 与 Stefan Weigert 在《Mutually Unbiased Bases in Composite Dimensions – A Review》arXiv:2410.23997v2 第 10.3 节列出 Problem 10.13。印刷页和 PDF 页均为 79，原句为 “Do inequivalent complete sets of MU bases exist in prime dimensions?”。 https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=79"
+        },
+        "dependencies": "Target 导入 Mathlib，借助 Nat.Prime、Fin、有限求和、复共轭、Complex.normSq 和 Equiv.Perm 表达闭命题。数学对应依赖有限维复空间中正交归一向量组的线性无关性、方阵的酉性准则以及反酉与坐标共轭的分解。",
+        "domains": "p 属于所有素数。基标签为 Fin (p + 1)，基内的向量标签和复坐标各为 Fin p。等价允许任意 p 阶复酉矩阵、一个全局共轭选择、标签上的双射和复单位圆上的相位。",
+        "evidence": {
+          "audit_sha256": "3a469846b5415b6bb1190375dc66ebdaacb437b574834a7ea8b62f71667120a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d281a22842a0356e8c69fd7534b523c6e89b3334133bfab0575d15f0e5421e0"
+        },
+        "nonvacuity": "p = 2 时，取标准基及向量 (1, ±1)/√2、(1, ±i)/√2 各组成的一基。每组正交归一，组间每对向量的平方重叠为 1/2。取 B = C 检验等价谓词为真。对于任意奇素数 p，附录 A 的式 (A.1) 给出 p 个基，与标准基合成一套完备族。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=97",
+        "preparer": "site-publication-c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed",
+        "reviewer": "site-review-_UMbr3ZdQR11uqXtR2hOs04ZTezFVzFtNGulYaDL05I",
+        "source_sha256": "36ddd732323bfb7b2e4f70f7c14dce090af7bcd26275b37d1289e0b8b366b608",
+        "target_digest": "497f2f34c4fff375c83dd917487e7c96ef266c26245abc1ef8dd30c46abef649"
+      },
+      "source": {
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Problem Ten dot Thirteen in subsection Ten dot Three, page seventy-nine. Read with the definitions on page three and the equivalence operations on page twenty-two.",
+        "path": "README.md",
+        "prior_credit": "The cited review records the question under McNulty and Weigert. It credits Ivanović with prime-dimensional constructions, cites Brierley, Weigert, Bengtsson and Haagerup for small-dimensional uniqueness, and discusses Kantor’s examples in composite prime-power dimensions.",
+        "revision": "c226dd7aa80db86cb0b31cfb11840d5cb0ed27ed",
+        "sha256": "36ddd732323bfb7b2e4f70f7c14dce090af7bcd26275b37d1289e0b8b366b608"
+      },
+      "state": "ready",
+      "target_digest": "497f2f34c4fff375c83dd917487e7c96ef266c26245abc1ef8dd30c46abef649"
     }
   }
 }
